@@ -29,9 +29,13 @@
 
 Frontend: `cd frontend`, `npm ci`, `npm run dev -- --host 0.0.0.0`. Vite слушает порт 3000 и перенаправляет `/api` на `http://localhost:8000`.
 
+Backend API, session/CSRF flow, гостевой импорт, версия схемы сохранения и OpenAPI описаны в [docs/API.md](docs/API.md). Pytest-набор запускается из корня: `uv run --directory backend pytest`.
+
 ## Командная работа
 
 `main` — стабильные версии; `develop` — интеграция; `developer`, `designer`, `writer` и `tester` — долгие ролевые ветки. Изменения в `main` и `develop` принимаются через Pull Request. Правила описаны в [CONTRIBUTING.md](CONTRIBUTING.md), архитектура — в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), локальная настройка GitHub — в [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
+
+Контракт backend API, session/CSRF flow, гостевой импорт и JSON-схема сохранений описаны в [docs/API.md](docs/API.md); интерактивная OpenAPI-документация доступна по `/api/v1/schema/swagger-ui/` при запущенном backend.
 
 ## Статус и границы
 

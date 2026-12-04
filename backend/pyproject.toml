@@ -6,8 +6,20 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "Django==5.2.10",
     "djangorestframework==3.16.1",
+    "drf-spectacular==0.30.0",
     "psycopg[binary]==3.2.13",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+python_files = ["test_*.py", "*_tests.py"]
+addopts = "-ra"
 
 [tool.uv]
 package = false
