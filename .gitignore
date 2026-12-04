@@ -1,0 +1,52 @@
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+secrets/
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Архивы и временные файлы
+*.tmp
+*.temp
+*.bak
+*.log
+*.zip
+*.7z
+*.rar
+
+# Артефакты сборки и кэши
+build/
+dist/
+out/
+.cache/
+.cache-*/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite3
+.coverage
+htmlcov/
+.pytest_cache/
+
+# JavaScript
+node_modules/
+npm-debug.log*
+
+# Tiled editor backup files
+*.tmx~
+*.tsx~
+*.tmj~
+*.tsj~
