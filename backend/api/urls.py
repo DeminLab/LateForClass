@@ -1,4 +1,48 @@
 from django.urls import path
-from .views import health
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-urlpatterns = [path("health/", health, name="health")]
+from .views import (
+    AchievementListView,
+    AchievementUnlockListView,
+    CharacterListView,
+    ContentVersionListView,
+    CsrfTokenView,
+    EndingListView,
+    FinishPlaythroughView,
+    GuestImportView,
+    GuestModeView,
+    ItemListView,
+    LocationListView,
+    LoginView,
+    LogoutView,
+    MeView,
+    PersonalStatsView,
+    PlaythroughListView,
+    RegisterView,
+    SaveView,
+    health,
+)
+
+urlpatterns = [
+    path("health/", health, name="health"),
+    path("auth/csrf/", CsrfTokenView.as_view(), name="csrf-token"),
+    path("auth/register/", RegisterView.as_view(), name="register"),
+    path("auth/login/", LoginView.as_view(), name="login"),
+    path("auth/logout/", LogoutView.as_view(), name="logout"),
+    path("auth/me/", MeView.as_view(), name="me"),
+    path("guest/", GuestModeView.as_view(), name="guest-mode"),
+    path("game/characters/", CharacterListView.as_view(), name="characters"),
+    path("game/items/", ItemListView.as_view(), name="items"),
+    path("game/locations/", LocationListView.as_view(), name="locations"),
+    path("game/content-versions/", ContentVersionListView.as_view(), name="content-versions"),
+    path("game/achievements/", AchievementListView.as_view(), name="achievement-catalog"),
+    path("game/endings/", EndingListView.as_view(), name="ending-catalog"),
+    path("saves/import-guest/", GuestImportView.as_view(), name="guest-import"),
+    path("saves/playthroughs/", PlaythroughListView.as_view(), name="playthrough-list"),
+    path("saves/playthroughs/<int:playthrough_id>/finish/", FinishPlaythroughView.as_view(), name="playthrough-finish"),
+    path("saves/", SaveView.as_view(), name="save-main"),
+    path("achievements/unlocked/", AchievementUnlockListView.as_view(), name="achievement-unlocks"),
+    path("achievements/stats/", PersonalStatsView.as_view(), name="personal-stats"),
+    path("schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("schema/swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+]

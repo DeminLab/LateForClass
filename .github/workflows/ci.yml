@@ -26,6 +26,7 @@ jobs:
           DJANGO_SECRET_KEY: ci-only-not-a-secret
           DJANGO_DEBUG: "0"
           POSTGRES_HOST: localhost
+      - run: uv run --directory backend pytest
 
   frontend:
     runs-on: ubuntu-latest
