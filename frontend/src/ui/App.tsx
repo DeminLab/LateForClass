@@ -1,6 +1,14 @@
 import { useEffect, useRef } from 'react';
 import Phaser from 'phaser';
-import { createBootScene } from '../game/scenes/BootScene';
+import { createFirstDayScene } from '../game/scenes/FirstDayScene';
+
+const snapshots = [
+  { id: '01', title: 'Квартира', note: 'Рюкзак, ключи и последний взгляд на часы' },
+  { id: '02', title: 'Остановка', note: 'Мокрый асфальт, маршрут № 12 и выбор пути' },
+  { id: '03', title: 'Автобус', note: 'Пробка, пассажиры и разговор с водителем' },
+  { id: '04', title: 'Кампус', note: 'Дождливый вход в университетский корпус' },
+  { id: '05', title: 'Коридор и аудитория', note: 'Найди дверь 204 и успей занять место' },
+];
 
 export default function App() {
   const gameHost = useRef<HTMLDivElement>(null);
@@ -9,15 +17,18 @@ export default function App() {
     if (!gameHost.current) return;
 
     const game = new Phaser.Game({
-      type: Phaser.AUTO,
+      type: Phaser.CANVAS,
       parent: gameHost.current,
-      width: 640,
-      height: 360,
-      backgroundColor: '#171c2a',
+      width: 960,
+      height: 540,
+      backgroundColor: '#171d2d',
       pixelArt: true,
       antialias: false,
-      scene: [createBootScene()],
+      roundPixels: true,
+      scene: [createFirstDayScene()],
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+      render: { pixelArt: true, antialias: false, roundPixels: true },
+      input: { activePointers: 3 },
     });
 
     return () => game.destroy(true);
@@ -26,16 +37,53 @@ export default function App() {
   return (
     <main className="page-shell">
       <header className="masthead">
-        <p className="eyebrow">LATE FOR CLASS / ПРОЕКТ ИГРЫ</p>
-        <h1>Успеть на пару</h1>
-        <p className="intro">Технический каркас браузерной 2D игры</p>
+        <p className="eyebrow"><span className="live-dot" /> LATE FOR CLASS <span className="slash">/</span> ИГРОВОЙ ДЕНЬ № 12</p>
+        <h1>Опаздываешь.<br /><span>Успеешь?</span></h1>
+        <div className="intro-row">
+          <p className="intro">Один дождливый маршрут. Полчаса до пары. Каждое решение меняет утро.</p>
+          <div className="chapter-chip"><span>ГЛАВА 01</span><strong>Утро началось не вовремя</strong></div>
+        </div>
       </header>
-      <section className="game-frame" aria-label="Игровая сцена Phaser">
-        <div className="screen-label">ПОЛЕ ДЛЯ ИГРОВОЙ СЦЕНЫ</div>
+
+      <section className="game-wrap" aria-label="Игра Успеть на пару">
+        <div className="game-topbar"><span><i className="screen-dot" /> ИГРОВАЯ СЦЕНА</span><span>PIXEL ART <b>·</b> 960 × 540</span></div>
         <div className="game-host" ref={gameHost} />
-        <div className="frame-footer"><span>PIXEL DISPLAY</span><span>640 × 360</span></div>
+        <div className="game-bottom"><span>СИБИТ · УЧЕБНЫЙ КОРПУС</span><span>ДЕЛАЕШЬ ВЫБОР — МЕНЯЕТСЯ ИСТОРИЯ</span></div>
       </section>
-      <footer className="status-line"><span className="status-dot" /> Игровой цикл и содержание ещё не определены</footer>
+
+      <section className="under-game">
+        <div className="how-to-play">
+          <div className="section-kicker">КАК ИГРАТЬ</div>
+          <h2>Проверься на внимательность</h2>
+          <p>Передвигайся по сцене, подходи к предметам и людям, изучай окружение. Можно взять деньги в долг, помочь водителю или выбрать другой путь до корпуса.</p>
+          <div className="key-list">
+            <span><kbd>A</kbd><kbd>D</kbd> идти</span>
+            <span><kbd>E</kbd> действие</span>
+            <span><kbd>Q</kbd> осмотреть</span>
+            <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> выбор</span>
+            <span><kbd>Esc</kbd> пауза</span>
+          </div>
+        </div>
+        <div className="route-card">
+          <div className="section-kicker">МАРШРУТ 12</div>
+          <div className="route-stops"><span className="stop-active">Квартира</span><i /><span>Остановка</span><i /><span>Кампус</span><i /><span>204</span></div>
+          <p>Не все решения очевидны: осмотри сцену, поговори с пассажирами и не трать время зря.</p>
+        </div>
+      </section>
+
+      <section className="scene-section">
+        <div className="section-heading"><div><div className="section-kicker">МАРШРУТ НА ЭКРАНЕ</div><h2>Пять остановок одного утра</h2></div><span className="scene-count">01 — 05</span></div>
+        <div className="scene-grid">
+          {snapshots.map((scene, index) => (
+            <article className={`scene-card scene-card-${index + 1}`} key={scene.id}>
+              <div className="scene-art"><span className="scene-number">{scene.id}</span><span className="scene-sun" /><span className="scene-building" /><span className="scene-object" /></div>
+              <div className="scene-caption"><h3>{scene.title}</h3><p>{scene.note}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="footer"><span>«УСПЕТЬ НА ПАРУ»</span><span>Каждое утро — новая попытка.</span></footer>
     </main>
   );
 }
