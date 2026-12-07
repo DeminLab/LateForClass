@@ -3,11 +3,12 @@ import Phaser from 'phaser';
 import { createFirstDayScene } from '../game/scenes/FirstDayScene';
 
 const snapshots = [
-  { id: '01', title: 'Квартира', note: 'Рюкзак, ключи и последний взгляд на часы' },
-  { id: '02', title: 'Остановка', note: 'Мокрый асфальт, маршрут № 12 и выбор пути' },
-  { id: '03', title: 'Автобус', note: 'Пробка, пассажиры и разговор с водителем' },
-  { id: '04', title: 'Кампус', note: 'Дождливый вход в университетский корпус' },
-  { id: '05', title: 'Коридор и аудитория', note: 'Найди дверь 204 и успей занять место' },
+  { id: '01', title: 'Квартира', note: 'Рюкзак, ключи и последний взгляд на часы', image: 'apartment' },
+  { id: '02', title: 'Остановка', note: 'Мокрый асфальт, маршрут № 12 и выбор пути', image: 'stop' },
+  { id: '03', title: 'Автобус', note: 'Пробка, пассажиры и разговор с водителем', image: 'bus' },
+  { id: '04', title: 'Кампус', note: 'Дождливый вход в университетский корпус', image: 'campus' },
+  { id: '05', title: 'Коридор', note: 'Найди дверь 204 и не перепутай с аудиторией 205', image: 'hallway' },
+  { id: '06', title: 'Аудитория', note: 'Займи место до начала лекции', image: 'classroom' },
 ];
 
 export default function App() {
@@ -72,11 +73,11 @@ export default function App() {
       </section>
 
       <section className="scene-section">
-        <div className="section-heading"><div><div className="section-kicker">МАРШРУТ НА ЭКРАНЕ</div><h2>Пять остановок одного утра</h2></div><span className="scene-count">01 — 05</span></div>
+        <div className="section-heading"><div><div className="section-kicker">МАРШРУТ НА ЭКРАНЕ</div><h2>Шесть сцен одного утра</h2></div><span className="scene-count">01 — 06</span></div>
         <div className="scene-grid">
           {snapshots.map((scene, index) => (
             <article className={`scene-card scene-card-${index + 1}`} key={scene.id}>
-              <div className="scene-art"><span className="scene-number">{scene.id}</span><span className="scene-sun" /><span className="scene-building" /><span className="scene-object" /></div>
+              <div className="scene-art"><img src={`/assets/scenes/${scene.image}.webp`} alt={`Пиксельный фон: ${scene.title.toLowerCase()}`} loading="lazy" /><span className="scene-number">{scene.id}</span></div>
               <div className="scene-caption"><h3>{scene.title}</h3><p>{scene.note}</p></div>
             </article>
           ))}
